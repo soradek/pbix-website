@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import s from './home.module.css';
 import { RollingLink } from './RollingButton';
 import { ROUTES, type Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const COPY = {
   pl: {
@@ -48,12 +49,7 @@ const HOLD_MS = 2200;
 
 function useTypewriter(words: string[]) {
   const [text, setText] = useState(words[0]);
-  const [animate, setAnimate] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setAnimate(true);
-  }, []);
+  const animate = !usePrefersReducedMotion();
 
   useEffect(() => {
     if (!animate) return;
@@ -102,7 +98,7 @@ export default function HomeHero({ lang = 'pl' }: { lang?: Lang }) {
   const routes = ROUTES[lang];
   const word = useTypewriter(t.words);
   const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 140]);
   const gridY = useTransform(scrollYProgress, [0, 1], [0, -90]);

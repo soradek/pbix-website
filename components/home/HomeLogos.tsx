@@ -21,7 +21,9 @@ export default function HomeLogos({ lang = 'pl', items, label }: { lang?: Lang; 
       <p className={`${s.mono} ${s.logosLabel}`}>{t.label}</p>
       <div className={s.logosViewport}>
         <div className={s.logosTrack}>
+          {/* Tiny pre-sized PNGs (2-15 KB) in a CSS marquee: the image optimizer would only add requests */}
           {doubled.map((client, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               key={`${client.slug}-${i}`}
               src={`/logos/${client.slug}.png`}

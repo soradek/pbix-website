@@ -148,7 +148,7 @@ export default function PolitykaPrywatnosciPage() {
             <ul>
               <li>dostępu do swoich danych i otrzymania ich kopii (art. 15 RODO),</li>
               <li>sprostowania (poprawienia) danych (art. 16 RODO),</li>
-              <li>usunięcia danych — „prawo do bycia zapomnianym" (art. 17 RODO),</li>
+              <li>usunięcia danych — „prawo do bycia zapomnianym” (art. 17 RODO),</li>
               <li>ograniczenia przetwarzania (art. 18 RODO),</li>
               <li>przenoszenia danych (art. 20 RODO),</li>
               <li>wniesienia sprzeciwu wobec przetwarzania na podstawie uzasadnionego interesu Administratora (art. 21 RODO),</li>
@@ -172,7 +172,7 @@ export default function PolitykaPrywatnosciPage() {
             </ul>
             <p>
               Zgodę na poszczególne kategorie cookies wyrażasz w banerze pojawiającym się przy pierwszej wizycie.
-              Możesz w dowolnym momencie zmienić swój wybór, klikając „Ustawienia cookies" w stopce Serwisu,
+              Możesz w dowolnym momencie zmienić swój wybór, klikając „Ustawienia cookies” w stopce Serwisu,
               lub usunąć pliki cookies w ustawieniach przeglądarki.
             </p>
           </Section>

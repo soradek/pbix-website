@@ -63,8 +63,6 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  const homeHref = isEn ? '/en' : '/';
-  const faqHref = isEn ? '/en#faq' : '/#faq';
 
   const handleHomeClick = (e: React.MouseEvent) => {
     if (pathname === '/' || pathname === '/en') {

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getStoredConsent, setConsent } from '@/lib/consent';
+import { setConsent, useConsent } from '@/lib/consent';
 
 type View = 'hidden' | 'banner' | 'settings';
 
@@ -11,30 +11,21 @@ type View = 'hidden' | 'banner' | 'settings';
 // arrives seconds later after hydration and drags LCP). Returning visitors never see it:
 // an inline <head> script adds html.has-consent before first paint and CSS hides .cookie-banner.
 export default function CookieBanner() {
-  const [view, setView] = useState<View>('banner');
+  // Stored consent is null during hydration (matches the server HTML), then the real value
+  const stored = useConsent();
+  const [mode, setMode] = useState<Exclude<View, 'hidden'>>('banner');
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const view: View = stored ? 'hidden' : mode;
 
+  // Consent withdrawn elsewhere (privacy page): show the banner again with fresh choices
   useEffect(() => {
-    const existing = getStoredConsent();
-    if (!existing) return;
-    setView('hidden');
-    setAnalytics(existing.analytics);
-    setMarketing(existing.marketing);
-  }, []);
-
-  useEffect(() => {
-    const handler = () => {
-      const current = getStoredConsent();
-      if (!current) {
-        document.documentElement.classList.remove('has-consent');
-        setView('banner');
-        setAnalytics(false);
-        setMarketing(false);
-      } else {
-        setAnalytics(current.analytics);
-        setMarketing(current.marketing);
-      }
+    const handler = (e: Event) => {
+      if ((e as CustomEvent<unknown>).detail) return;
+      document.documentElement.classList.remove('has-consent');
+      setMode('banner');
+      setAnalytics(false);
+      setMarketing(false);
     };
     window.addEventListener('pbix:consent-changed', handler);
     return () => window.removeEventListener('pbix:consent-changed', handler);
@@ -42,17 +33,14 @@ export default function CookieBanner() {
 
   function acceptAll() {
     setConsent({ analytics: true, marketing: true });
-    setView('hidden');
   }
 
   function rejectAll() {
     setConsent({ analytics: false, marketing: false });
-    setView('hidden');
   }
 
   function saveCustom() {
     setConsent({ analytics, marketing });
-    setView('hidden');
   }
 
   return (
@@ -104,7 +92,7 @@ export default function CookieBanner() {
               Tylko niezbędne
             </button>
             <button
-              onClick={() => setView('settings')}
+              onClick={() => setMode('settings')}
               style={btn('ghost')}
             >
               Ustawienia
@@ -120,7 +108,7 @@ export default function CookieBanner() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          onClick={() => setView('banner')}
+          onClick={() => setMode('banner')}
           style={{
             position: 'fixed',
             inset: 0,

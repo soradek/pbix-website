@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode } from 'react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -11,11 +12,7 @@ interface ScrollRevealProps {
 }
 
 export default function ScrollReveal({ children, delay = 0, className, style }: ScrollRevealProps) {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  const reduced = usePrefersReducedMotion();
 
   if (reduced) {
     return <div className={className} style={style}>{children}</div>;

@@ -1,16 +1,17 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import s from './home.module.css';
 import type { Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 function useOnce() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   return { ref, play: inView || !!reduced, instant: !!reduced };
 }
 

@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
+import { animate, motion, useInView } from 'framer-motion';
 import s from './home.module.css';
 import { EASE_EXPO } from './motion';
 import type { Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 // Palette mirrors :root tokens (SVG presentation attributes can't read CSS vars reliably)
 const C = {
@@ -41,7 +42,7 @@ const L = {
 function useStage() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   return { ref, on: inView || !!reduced, reduced: !!reduced };
 }
 

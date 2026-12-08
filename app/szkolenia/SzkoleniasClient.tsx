@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
+
 import { trainings, Training } from '@/data/trainings';
 import { getTrainingEnContent, enPriceLabel } from '@/data/trainings-en';
 import CategoryCurtain, { CATEGORY_COLORS, curtainAlreadyShown, markCurtainShown } from '@/components/CategoryCurtain';
@@ -76,13 +77,16 @@ export default function SzkoleniasClient({ initialCategory, lang = 'pl' }: Props
   const [activeCategory, setActiveCategory] = useState(startCategory);
   const [filtered, setFiltered] = useState(() => filterBy(startCategory));
 
-  // Client navigations to another ?kategoria re-render the page with new props
-  useEffect(() => {
+  // Client navigations to another ?kategoria re-render the page with new props:
+  // reset during render (React's "adjust state on prop change" pattern), not in an effect
+  const [syncedCategory, setSyncedCategory] = useState(startCategory);
+  if (syncedCategory !== startCategory) {
+    setSyncedCategory(startCategory);
     setActiveCategory(startCategory);
     setFiltered(filterBy(startCategory));
-  }, [startCategory]);
+  }
 
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const [curtain, setCurtain] = useState<{ cat: string; phase: 'cover' | 'reveal' } | null>(null);
 
   function applyCategory(cat: string) {

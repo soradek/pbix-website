@@ -4,22 +4,22 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, useInView } from 'framer-motion';
 import s from './home.module.css';
 import type { Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const TARGET = 4.92;
 
 export default function ScoreCounter({ lang = 'pl' }: { lang?: Lang }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [value, setValue] = useState(0);
-  const [done, setDone] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const [animValue, setValue] = useState(0);
+  const [animDone, setDone] = useState(false);
+  // Reduced motion: jump straight to the final score once visible
+  const value = reduced && inView ? TARGET : animValue;
+  const done = animDone || (reduced && inView);
 
   useEffect(() => {
-    if (!inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(TARGET);
-      setDone(true);
-      return;
-    }
+    if (!inView || reduced) return;
     const controls = animate(0, TARGET, {
       duration: 2,
       ease: [0.16, 1, 0.3, 1],
@@ -27,7 +27,7 @@ export default function ScoreCounter({ lang = 'pl' }: { lang?: Lang }) {
       onComplete: () => setDone(true),
     });
     return () => controls.stop();
-  }, [inView]);
+  }, [inView, reduced]);
 
   const pct = (value / 5) * 100;
 

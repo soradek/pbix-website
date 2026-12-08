@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import ScrollReveal from '@/components/ScrollReveal';
 import { IconCheck } from '@/components/Icons';
 
 interface Question {
@@ -151,13 +150,26 @@ export default function LevelQuiz({ open, onClose }: LevelQuizProps) {
 
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  const handleRestart = () => {
+    setCurrentQuestion(0);
+    setAnswers([]);
+    setShowResult(false);
+  };
+
+  const handleClose = () => {
+    handleRestart();
+    onClose();
+  };
+  // Always calls the latest handleClose without re-running the open/focus effect
+  const onEscape = useEffectEvent(() => handleClose());
+
   // Disable body scroll, move focus into the dialog and close on Escape while open
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = 'hidden';
     const previous = document.activeElement as HTMLElement | null;
     dialogRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') handleCloseRef.current(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onEscape(); };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
@@ -182,19 +194,6 @@ export default function LevelQuiz({ open, onClose }: LevelQuizProps) {
       setShowResult(true);
     }
   };
-
-  const handleRestart = () => {
-    setCurrentQuestion(0);
-    setAnswers([]);
-    setShowResult(false);
-  };
-
-  const handleClose = () => {
-    handleRestart();
-    onClose();
-  };
-  const handleCloseRef = useRef(handleClose);
-  handleCloseRef.current = handleClose;
 
   const handleViewTrainings = () => {
     router.push('/szkolenia');

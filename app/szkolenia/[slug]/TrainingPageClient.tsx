@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, type CSSProperties } from 'react';
+import { useState, useEffect, useSyncExternalStore, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Training } from '@/data/trainings';
@@ -14,6 +14,16 @@ import { RollingLink } from '@/components/home/RollingButton';
 import HomeFaq from '@/components/home/HomeFaq';
 import HomeFinalCta from '@/components/home/HomeFinalCta';
 import { ROUTES } from '@/components/home/lang';
+
+function subscribeResize(onChange: () => void) {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+}
+
+// null on the server and during hydration, then the measured value
+function useIsMobile(): boolean | null {
+  return useSyncExternalStore(subscribeResize, () => window.innerWidth < 768, () => null);
+}
 
 const t = {
   pl: {
@@ -96,16 +106,12 @@ export default function TrainingPageClient({ training, lang = 'pl', hub }: { tra
 
   const [openModule, setOpenModule] = useState<number | null>(0);
   // null until measured, so phones never start loading the hero video
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const isMobile = useIsMobile();
 
   const videoSrc = videoBySlug[training.slug] ?? videoByCategory[training.category] ?? null;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setIsMobile(window.innerWidth < 768);
-    const onResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
   }, [training.slug]);
 
   const gets = [

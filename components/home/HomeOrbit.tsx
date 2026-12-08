@@ -1,18 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { ThinkingOrb } from 'thinking-orbs';
 import s from './home.module.css';
 import { FadeIn, SplitHeading } from './motion';
 import { ROUTES, type Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const AREA_DEFS = [
   { pl: 'Excel', en: 'Excel', category: 'Excel' },
@@ -53,11 +48,14 @@ export default function HomeOrbit({ lang = 'pl' }: { lang?: Lang }) {
     href: 'slug' in a ? ROUTES[lang].training(a.slug) : ROUTES[lang].category(a.category),
   }));
   const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
 
-  const [lit, setLit] = useState(reduced ? AREAS.length : 0);
-  const [complete, setComplete] = useState(!!reduced);
+  const [scrollLit, setLit] = useState(0);
+  const [scrollComplete, setComplete] = useState(false);
+  // Reduced motion shows the finished ring; derived so it also applies after hydration
+  const lit = reduced ? AREAS.length : scrollLit;
+  const complete = reduced || scrollComplete;
   // The section is hidden on phones; skip the animated orb canvas there to save CPU
   const [desktop, setDesktop] = useState(false);
   useEffect(() => {

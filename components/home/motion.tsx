@@ -1,8 +1,9 @@
 'use client';
 
 import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import s from './home.module.css';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 export const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -27,7 +28,7 @@ export function SplitHeading({
   delay = 0,
   onMount = false,
 }: SplitHeadingProps) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const Tag = motion[as];
   const words = text.split(' ');
 
@@ -90,7 +91,7 @@ interface FadeInProps {
 }
 
 export function FadeIn({ children, className, delay = 0, y = 28, as = 'div', onMount = false }: FadeInProps) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   if (onMount) {
     const Plain = as;
     return (
@@ -119,7 +120,7 @@ export function FadeIn({ children, className, delay = 0, y = 28, as = 'div', onM
 
 export function RevealImage({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.25 });
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);

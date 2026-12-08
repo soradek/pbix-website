@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 let hasNavigated = false;
 
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const [showMask] = useState(() => hasNavigated && !reduced);
 
   useEffect(() => {

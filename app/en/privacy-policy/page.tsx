@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               The document is based on Regulation (EU) 2016/679 of the European Parliament and of the Council of
-              27 April 2016 (the General Data Protection Regulation, „GDPR"), the Polish Personal Data Protection
+              27 April 2016 (the General Data Protection Regulation, “GDPR”), the Polish Personal Data Protection
               Act of 10 May 2018, the Polish Act on Providing Services by Electronic Means of 18 July 2002, and the
               Polish Electronic Communications Act of 12 July 2024.
             </p>
@@ -52,9 +52,9 @@ export default function PrivacyPolicyPage() {
               <li><strong>Processing</strong> — any operation performed on personal data (collection, storage, modification, disclosure, deletion, etc.).</li>
               <li><strong>GDPR</strong> — Regulation (EU) 2016/679 of 27 April 2016.</li>
               <li><strong>Website</strong> — the www.pbix.pl website together with its subdomains.</li>
-              <li><strong>User</strong> — a natural person using the Website or the Controller's services.</li>
-              <li><strong>Cookies</strong> — small data files stored on the User's device while using the Website.</li>
-              <li><strong>Consent</strong> — a freely given, specific, informed and unambiguous indication of the data subject's wishes accepting the processing of their personal data.</li>
+              <li><strong>User</strong> — a natural person using the Website or the Controller’s services.</li>
+              <li><strong>Cookies</strong> — small data files stored on the User’s device while using the Website.</li>
+              <li><strong>Consent</strong> — a freely given, specific, informed and unambiguous indication of the data subject’s wishes accepting the processing of their personal data.</li>
             </ul>
           </Section>
 
@@ -72,12 +72,12 @@ export default function PrivacyPolicyPage() {
 
           <Section title="§3. Purposes and legal bases of processing">
             <ul>
-              <li><strong>Responding to enquiries / contact requests</strong> — Art. 6(1)(b) GDPR (steps taken at the data subject's request prior to entering into a contract).</li>
+              <li><strong>Responding to enquiries / contact requests</strong> — Art. 6(1)(b) GDPR (steps taken at the data subject’s request prior to entering into a contract).</li>
               <li><strong>Performance of a training or consulting contract</strong> — Art. 6(1)(b) GDPR (contract performance).</li>
               <li><strong>Sending educational materials (lead magnet, level-test result)</strong> — Art. 6(1)(a) GDPR (consent).</li>
               <li><strong>Issuing invoices and keeping accounting records</strong> — Art. 6(1)(c) GDPR in conjunction with the Polish Accounting Act and the VAT Act.</li>
-              <li><strong>Marketing of the Controller's own services to existing customers</strong> — Art. 6(1)(f) GDPR (legitimate interest in maintaining a business relationship).</li>
-              <li><strong>Marketing of the Controller's own services to non-customers (newsletter, educational materials, commercial communication)</strong> — Art. 6(1)(a) GDPR (consent), in conjunction with Art. 398 of the Polish Electronic Communications Act and Art. 10(2) of the Polish Act on Providing Services by Electronic Means.</li>
+              <li><strong>Marketing of the Controller’s own services to existing customers</strong> — Art. 6(1)(f) GDPR (legitimate interest in maintaining a business relationship).</li>
+              <li><strong>Marketing of the Controller’s own services to non-customers (newsletter, educational materials, commercial communication)</strong> — Art. 6(1)(a) GDPR (consent), in conjunction with Art. 398 of the Polish Electronic Communications Act and Art. 10(2) of the Polish Act on Providing Services by Electronic Means.</li>
               <li><strong>Establishing, exercising or defending legal claims</strong> — Art. 6(1)(f) GDPR (legitimate interest).</li>
               <li><strong>Statistics, traffic analysis and Website improvement (analytics cookies)</strong> — Art. 6(1)(a) GDPR (consent).</li>
               <li><strong>Remarketing (marketing cookies — Meta Pixel, LinkedIn Insight, Google Ads)</strong> — Art. 6(1)(a) GDPR (consent).</li>
@@ -148,10 +148,10 @@ export default function PrivacyPolicyPage() {
             <ul>
               <li>access your data and obtain a copy (Art. 15 GDPR),</li>
               <li>rectification of inaccurate data (Art. 16 GDPR),</li>
-              <li>erasure of data — the „right to be forgotten" (Art. 17 GDPR),</li>
+              <li>erasure of data — the “right to be forgotten” (Art. 17 GDPR),</li>
               <li>restriction of processing (Art. 18 GDPR),</li>
               <li>data portability (Art. 20 GDPR),</li>
-              <li>object to processing based on the Controller's legitimate interest (Art. 21 GDPR),</li>
+              <li>object to processing based on the Controller’s legitimate interest (Art. 21 GDPR),</li>
               <li>withdraw consent at any time — without affecting the lawfulness of processing carried out before withdrawal (Art. 7(3) GDPR),</li>
               <li>lodge a complaint with the supervisory authority — the President of the Personal Data Protection Office (Prezes UODO), ul. Stawki 2, 00-193 Warsaw, Poland (Art. 77 GDPR).</li>
             </ul>
@@ -172,7 +172,7 @@ export default function PrivacyPolicyPage() {
             </ul>
             <p>
               You give consent for each category in the banner shown on your first visit. You may change your
-              choice at any time by clicking „Cookie settings" in the footer of the Website, or delete cookies in
+              choice at any time by clicking “Cookie settings” in the footer of the Website, or delete cookies in
               your browser settings.
             </p>
           </Section>
@@ -209,7 +209,7 @@ export default function PrivacyPolicyPage() {
 
           <Section title="§12. Final provisions">
             <p>
-              This Privacy Policy may be updated due to changes in law, technology or the Controller's business
+              This Privacy Policy may be updated due to changes in law, technology or the Controller’s business
               model. Material changes will be communicated visibly on the Website.
             </p>
             <p>

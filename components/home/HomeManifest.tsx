@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import s from './home.module.css';
 import type { Lang } from './lang';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 const COPY = {
   pl: {
@@ -28,13 +29,12 @@ export default function HomeManifest({ lang = 'pl' }: { lang?: Lang }) {
   const WORDS = t.paragraphs.map(p => p.split(' '));
   const TOTAL = WORDS.reduce((n, w) => n + w.length, 0);
   const ref = useRef<HTMLDivElement>(null);
-  const [lit, setLit] = useState(0);
+  const [scrollLit, setLit] = useState(0);
+  const reduced = usePrefersReducedMotion();
+  const lit = reduced ? TOTAL : scrollLit;
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setLit(TOTAL);
-      return;
-    }
+    if (reduced) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -58,7 +58,7 @@ export default function HomeManifest({ lang = 'pl' }: { lang?: Lang }) {
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [TOTAL]);
+  }, [TOTAL, reduced]);
 
   let index = 0;
 

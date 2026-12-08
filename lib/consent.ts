@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 
 export interface ConsentState {
   necessary: true;
@@ -12,11 +12,17 @@ export interface ConsentState {
 const STORAGE_KEY = 'pbix_consent_v1';
 const EVENT_NAME = 'pbix:consent-changed';
 
-export function getStoredConsent(): ConsentState | null {
-  if (typeof window === 'undefined') return null;
+function readRaw(): string | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function parseConsent(raw: string | null): ConsentState | null {
+  if (!raw) return null;
+  try {
     const parsed = JSON.parse(raw) as ConsentState;
     if (typeof parsed?.timestamp !== 'number') return null;
     return parsed;
@@ -43,18 +49,23 @@ export function clearConsent() {
   window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: null }));
 }
 
+export function getStoredConsent(): ConsentState | null {
+  if (typeof window === 'undefined') return null;
+  return parseConsent(readRaw());
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVENT_NAME, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(EVENT_NAME, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+// Stored consent as an external store: null on the server and during hydration (matching
+// the server HTML), then the real value. The snapshot is the raw string so it stays stable.
 export function useConsent(): ConsentState | null {
-  const [consent, setLocal] = useState<ConsentState | null>(null);
-
-  useEffect(() => {
-    setLocal(getStoredConsent());
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<ConsentState | null>).detail;
-      setLocal(detail ?? null);
-    };
-    window.addEventListener(EVENT_NAME, handler);
-    return () => window.removeEventListener(EVENT_NAME, handler);
-  }, []);
-
-  return consent;
+  const raw = useSyncExternalStore(subscribe, readRaw, () => null);
+  return useMemo(() => parseConsent(raw), [raw]);
 }
