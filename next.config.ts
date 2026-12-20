@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
     return [
       // Retired reporting-maturity quiz (archived outside the repo)
       { source: '/audyt', destination: '/szkolenia', permanent: true },
+      // Wedding invitation QR code (printed) — TEMPORARY test target; change destination when the final page is ready
+      { source: '/wesele', destination: 'https://www.wp.pl/', permanent: false },
     ];
   },
   async headers() {

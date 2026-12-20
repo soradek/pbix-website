@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { IconPhone } from '@/components/Icons';
 import { RollingLink } from '@/components/home/RollingButton';
 
-const APP_VERSION = '1.17.0';
+const APP_VERSION = '1.17.1';
 
 interface NavLink {
   href: string;
